@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="hero">
+            <h1>Email Spam Detector</h1>
+            <p>Paste your email subject and body, then run quick spam checks.</p>
+        </section>
+
+        <section class="content-grid">
+            <section class="form-wrap">
+                <div class="form-grid">
+                    <div>
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                        <div class="field-note" id="nameMsg"></div>
+                    </div>
+
+                    <div>
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" placeholder="example@gmail.com">
+                        <div class="field-note" id="emailMsg"></div>
+                    </div>
+
+                    <div>
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" placeholder="Enter subject">
+                        <div class="field-note" id="subjectMsg"></div>
+                    </div>
+
+                    <div>
+                        <label for="link">Link:</label>
+                        <input type="url" id="link" placeholder="Enter link">
+                        <div class="field-note" id="linkMsg"></div>
+                    </div>
+
+                    <div class="span-2">
+                        <label for="body">Body:</label>
+                        <textarea id="body" rows="5" placeholder="Enter email content"></textarea>
+                        <div class="field-note" id="bodyMsg"></div>
+                    </div>
+
+                    <div class="span-2">
+                        <label for="attachment">Attachment:</label>
+                        <input type="file" id="attachment">
+                        <div class="field-note" id="attachmentMsg"></div>
+                    </div>
+
+                    <div class="span-2">
+                        <button onclick="checkSpam()">Check Spam</button>
+                        <div class="form-message" id="formMessage">Fill the form and check the message.</div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="result-wrap">
+                <h2>Detection Result</h2>
+                <p>Run the checker to see score and flagged patterns.</p>
+                <div id="result">No scan yet</div>
+
+                <div class="test-actions">
+                    <button onclick="openModal('validation')" class="small-btn">
+                        View Validation Tests
+                    </button>
+                    <button onclick="openModal('spam')" class="small-btn">
+                        View Spam Detection Tests
+                    </button>
+                </div>
+
+                <div class="team-card">
+                    <h3>TEAM DETAILS</h3>
+                    <ul>
+                        <li>Aaditya Hande</li>
+                        <li>Tarun Sharma</li>
+                        <li>Rohan Reshi</li>
+                        <li>Sanket Kongare</li>
+                    </ul>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span onclick="closeModal()" class="close">&times;</span>
+            <h3 id="modal-title"></h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
